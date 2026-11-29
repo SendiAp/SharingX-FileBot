@@ -214,7 +214,7 @@ async def del_user(client, user_id):
             "user": user_id
         }
     )
-
+    
 # =========================
 # PROTECTION (BOT)
 # =========================

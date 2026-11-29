@@ -179,7 +179,7 @@ async def get_forcesub_button_mode(client):
 async def add_user(client, user_id):
     bot_id = client.me.id
 
-    _col(client, "broad").update_one(
+    await _col(client, "broad").update_one(
         {
             "user_id": bot_id,
             "user": user_id
@@ -197,30 +197,23 @@ async def add_user(client, user_id):
 async def get_user(client):
     bot_id = client.me.id
 
-    return [
-        doc["user"]
-        async for doc in _col(client, "broad").find(
-            {
-                "user_id": bot_id
-            },
-            {
-                "_id": 0,
-                "user": 1
-            }
-        )
-    ]
+    cursor = _col(client, "broad").find(
+        {"user_id": bot_id},
+        {"_id": 0, "user": 1}
+    )
+
+    return await cursor.distinct("user")
 
 
 async def del_user(client, user_id):
     bot_id = client.me.id
 
-    _col(client, "broad").delete_one(
+    await _col(client, "broad").delete_one(
         {
             "user_id": bot_id,
             "user": user_id
         }
     )
-
 
 # =========================
 # PROTECTION (BOT)
